@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 340" fill="none">
+  <defs>
+    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="lidGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="beamGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="gasGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.0"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Panel -->
+  <rect x="10" y="10" width="520" height="320" rx="18" fill="rgba(15, 23, 42, 0.75)" stroke="rgba(255, 255, 255, 0.12)" stroke-width="1.5"/>
+
+  <!-- Grid Accents -->
+  <path d="M 20 60 L 520 60 M 20 280 L 520 280" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1"/>
+  
+  <!-- Dustbin Chassis Silhouette -->
+  <!-- Main Receptacle Body (Cutaway) -->
+  <path d="M 180 120 L 210 270 Q 215 280 230 280 L 310 280 Q 325 280 330 270 L 360 120 Z" fill="url(#bodyGrad)" stroke="#38bdf8" stroke-width="2.5"/>
+  
+  <!-- Internal Fill Level Simulation -->
+  <path d="M 200 220 L 210 270 Q 215 280 230 280 L 310 280 Q 325 280 330 270 L 340 220 Q 270 235 200 220 Z" fill="rgba(16, 185, 129, 0.25)" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 3"/>
+  
+  <!-- Automated Lid (Slightly Ajar) -->
+  <path d="M 170 115 L 365 95 L 372 105 L 175 125 Z" fill="url(#lidGrad)" filter="url(#glow)"/>
+  
+  <!-- HC-SR04 Ultrasonic Sensor on Underside of Lid -->
+  <rect x="250" y="105" width="40" height="15" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="260" cy="112" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  <circle cx="280" cy="112" r="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+  
+  <!-- Ultrasonic Wave Projections -->
+  <polygon points="252,120 288,120 335,220 205,220" fill="url(#beamGrad)"/>
+  <path d="M 255 135 Q 270 145 285 135" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.8"/>
+  <path d="M 245 155 Q 270 170 295 155" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M 235 175 Q 270 195 305 175" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.4"/>
+
+  <!-- MQ-135 Gas Sensor Chamber -->
+  <rect x="330" y="140" width="18" height="24" rx="4" fill="#d97706" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="339" cy="152" r="5" fill="#78350f"/>
+  <path d="M 325 180 Q 340 170 335 165" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/>
+  <path d="M 315 190 Q 330 180 345 170" stroke="#fbbf24" stroke-width="1.5" fill="none" stroke-dasharray="2 2"/>
+
+  <!-- SG90 Servo Lid Motor -->
+  <rect x="165" y="115" width="22" height="22" rx="3" fill="#2563eb" stroke="#60a5fa" stroke-width="1.5"/>
+  <circle cx="176" cy="122" r="4" fill="#ffffff"/>
+
+  <!-- ESP32 & IoT Telemetry Board Base -->
+  <rect x="235" y="290" width="70" height="20" rx="4" fill="#1e1e2e" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="245" cy="300" r="2.5" fill="#10b981" filter="url(#glow)"/>
+  <circle cx="255" cy="300" r="2.5" fill="#38bdf8"/>
+  <rect x="270" y="294" width="26" height="12" rx="2" fill="#334155"/>
+
+  <!-- Technical Callout Lines & Badges -->
+  <!-- 1. Ultrasonic Callout -->
+  <path d="M 270 105 L 270 45 L 360 45" stroke="#38bdf8" stroke-width="1.5"/>
+  <circle cx="270" cy="105" r="3" fill="#38bdf8"/>
+  <text x="368" y="42" fill="#38bdf8" font-family="'DM Sans', sans-serif" font-size="12" font-weight="700">HC-SR04 ULTRASONIC</text>
+  <text x="368" y="55" fill="#94a3b8" font-family="'DM Sans', sans-serif" font-size="10">High-Precision Distance &amp; Fill %</text>
+
+  <!-- 2. MQ-135 Callout -->
+  <path d="M 348 152 L 400 152 L 420 180" stroke="#fbbf24" stroke-width="1.5"/>
+  <circle cx="348" cy="152" r="3" fill="#fbbf24"/>
+  <text x="415" y="195" fill="#fbbf24" font-family="'DM Sans', sans-serif" font-size="12" font-weight="700">MQ-135 GAS SENSOR</text>
+  <text x="415" y="208" fill="#94a3b8" font-family="'DM Sans', sans-serif" font-size="10">NH3 / Benzene / Odor ADC</text>
+
+  <!-- 3. SG90 Servo Callout -->
+  <path d="M 165 125 L 80 125 L 80 90" stroke="#60a5fa" stroke-width="1.5"/>
+  <circle cx="165" cy="125" r="3" fill="#60a5fa"/>
+  <text x="35" y="75" fill="#60a5fa" font-family="'DM Sans', sans-serif" font-size="12" font-weight="700">SG90 SERVO MOTOR</text>
+  <text x="35" y="88" fill="#94a3b8" font-family="'DM Sans', sans-serif" font-size="10">Automated Hands-Free Lid</text>
+
+  <!-- 4. ESP32 Callout -->
+  <path d="M 305 300 L 380 300 L 400 270" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="305" cy="300" r="3" fill="#10b981"/>
+  <text x="390" y="260" fill="#10b981" font-family="'DM Sans', sans-serif" font-size="12" font-weight="700">ESP32 + NEO-6M GPS</text>
+  <text x="390" y="273" fill="#94a3b8" font-family="'DM Sans', sans-serif" font-size="10">Wi-Fi &amp; USB Telemetry Bus</text>
+</svg>

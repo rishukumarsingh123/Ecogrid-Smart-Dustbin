@@ -1,0 +1,63 @@
+// Add this helper to your existing ESP32 sketch.
+// Then, inside your existing `if (millis() - lastPrint >= PRINT_INTERVAL)` block,
+// replace the entire human-readable Serial.println/Serial.print output section
+// with: printJsonReading(...)
+//
+// IMPORTANT: The JSON must be one complete line ending with Serial.println().
+// Keep your existing sensor calculations and servo control logic unchanged.
+
+void printJsonReading(
+  float personDistance,
+  bool lidOpen,
+  float garbageDistance,
+  float fillPercentage,
+  int gasValue,
+  bool gpsValid
+) {
+  Serial.print("{");
+  Serial.print("\"binId\":\"ECOGRID-001\",");
+  Serial.print("\"personDistance\":");
+  if (personDistance > 0) Serial.print(personDistance, 1); else Serial.print("null");
+
+  Serial.print(",\"lidStatus\":\"");
+  Serial.print(lidOpen ? "OPEN" : "CLOSED");
+  Serial.print("\",");
+
+  Serial.print("\"garbageDistance\":");
+  if (garbageDistance > 0) Serial.print(garbageDistance, 1); else Serial.print("null");
+
+  Serial.print(",\"fillPercentage\":");
+  if (fillPercentage >= 0) Serial.print(fillPercentage, 1); else Serial.print("0");
+
+  Serial.print(",\"garbageStatus\":\"");
+  if (fillPercentage >= 90) Serial.print("FULL");
+  else if (fillPercentage >= 70) Serial.print("ALMOST FULL");
+  else if (fillPercentage >= 40) Serial.print("MEDIUM");
+  else Serial.print("LOW");
+  Serial.print("\",");
+
+  Serial.print("\"gasValue\":");
+  Serial.print(gasValue);
+  Serial.print(",\"odorStatus\":\"");
+  Serial.print(gasValue >= MQ135_THRESHOLD ? "HIGH" : "NORMAL");
+  Serial.print("\",");
+
+  Serial.print("\"gpsValid\":");
+  Serial.print(gpsValid ? "true" : "false");
+  Serial.print(",\"latitude\":");
+  if (gpsValid) Serial.print(gps.location.lat(), 6); else Serial.print("null");
+  Serial.print(",\"longitude\":");
+  if (gpsValid) Serial.print(gps.location.lng(), 6); else Serial.print("null");
+  Serial.print(",\"satellites\":");
+  if (gps.satellites.isValid()) Serial.print(gps.satellites.value()); else Serial.print("0");
+  Serial.print(",\"altitude\":");
+  if (gps.altitude.isValid()) Serial.print(gps.altitude.meters(), 1); else Serial.print("null");
+  Serial.println("}");
+}
+
+// Example replacement inside your timed print block:
+// printJsonReading(personDistance, lidOpen, garbageDistance,
+//                  fillPercentage, gasValue, gps.location.isValid());
+//
+// Do not print debug text to Serial while the Node backend is reading it.
+// Close Arduino IDE Serial Monitor before starting the Node.js backend.

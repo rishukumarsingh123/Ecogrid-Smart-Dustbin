@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080808" />
+    <meta name="description" content="EcoGrid smart waste management dashboard with live IoT monitoring, location tracking and collection requests." />
+
+    <title>EcoGrid — Smart Waste Intelligence</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="brand" href="#dashboard" aria-label="EcoGrid home">
+            <span class="brand-mark"><span>e</span></span>
+
+            <span class="brand-copy">
+                <strong>ecogrid<span>.</span></strong>
+                <small>SMART WASTE INTELLIGENCE</small>
+            </span>
+        </a>
+
+        <div class="nav-caption">WORKSPACE</div>
+
+        <nav class="navigation" aria-label="Main navigation">
+
+            <a class="nav-link active" href="#dashboard">
+                <span class="nav-symbol">▦</span>
+                <span>Overview</span>
+                <span class="nav-arrow">↗</span>
+            </a>
+
+            <a class="nav-link" href="#actions">
+                <span class="nav-symbol">⌁</span>
+                <span>Action center</span>
+            </a>
+
+            <a class="nav-link" href="#location">
+                <span class="nav-symbol">⌖</span>
+                <span>Bin location</span>
+            </a>
+
+            <a class="nav-link" href="#pickup">
+                <span class="nav-symbol">＋</span>
+                <span>Request pickup</span>
+            </a>
+
+            <a class="nav-link" href="#history">
+                <span class="nav-symbol">◷</span>
+                <span>Sensor history</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="online-orb"></span>
+
+            <div>
+                <strong>IoT network</strong>
+                <small>Monitoring enabled</small>
+            </div>
+
+            <span class="secure-icon">⌑</span>
+        </div>
+
+        <div class="sidebar-foot">
+            A cleaner tomorrow, engineered today.
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="main" id="dashboard">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                <span class="brand-mark"><span>e</span></span>
+                <strong>ecogrid<span>.</span></strong>
+            </div>
+
+            <div class="page-heading">
+
+                <div class="breadcrumb">
+                    ECOGRID <span>/</span> CONTROL CENTER
+                </div>
+
+                <h1>
+                    Welcome to EcoGrid<span class="heading-dot">.</span>
+                </h1>
+
+                <p>Your waste operations, in one clear view.</p>
+
+            </div>
+
+            <div class="topbar-tools">
+
+                <div class="connection-pill">
+                    <span id="connectionDot" class="dot gray"></span>
+                    <span id="connectionText">Connecting...</span>
+                </div>
+
+                <div class="device-pill">
+                    <span class="device-icon">⌘</span>
+                    <span>ESP32 SYSTEM</span>
+                </div>
+
+                <button
+                    class="icon-button menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    type="button"
+                >
+                    ☰
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO SECTION -->
+        <section class="hero-panel reveal">
+
+            <div class="hero-content">
+
+                <div class="hero-kicker">
+                    <span class="sparkle">✳</span>
+                    LIVE WASTE INTELLIGENCE
+                </div>
+
+                <h2>
+                    A smarter way to keep<br>
+                    <em>our spaces clean.</em>
+                </h2>
+
+                <p>
+                    Monitor bin health, detect collection needs and make every pickup count — powered by connected sensors.
+                </p>
+
+                <a href="#actions" class="hero-cta">
+                    View smart recommendations
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+
+                <div class="orbit orbit-a"></div>
+                <div class="orbit orbit-b"></div>
+
+                <div class="art-glow"></div>
+
+                <div class="leaf leaf-one">✦</div>
+                <div class="leaf leaf-two">✧</div>
+
+                <div class="hero-ring">
+                    <span class="ring-core">e<span>g</span></span>
+                </div>
+
+                <div class="art-caption">
+                    <span class="caption-dot"></span>
+                    CONNECTED ECOSYSTEM
+                </div>
+
+            </div>
+
+            <div class="hero-index">
+                01 <span>—</span> 05
+            </div>
+
+        </section>
+
+
+        <!-- ACTION CENTER -->
+        <section class="section-block reveal" id="actions">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-kicker">AUTOMATED INSIGHTS</div>
+                    <h2>Action center</h2>
+                    <p>Clear next steps based on your bin's live condition.</p>
+                </div>
+
+                <span class="live-tag">
+                    <i></i> AUTO UPDATED
+                </span>
+
+            </div>
+
+            <article class="action-alert normal" id="actionAlert">
+
+                <div class="alert-icon" id="actionIcon">✓</div>
+
+                <div class="alert-copy">
+
+                    <span class="alert-label">CURRENT BIN CONDITION</span>
+
+                    <h3 id="actionTitle">Waiting for sensor data</h3>
+
+                    <p id="actionMessage">
+                        Recommendations will appear here when live sensor readings arrive.
+                    </p>
+
+                    <small id="actionMeta">No live sensor reading</small>
+
+                </div>
+
+                <div class="alert-side">
+                    <span class="alert-side-icon">✳</span>
+                    <span>ECОGRID<br>ASSIST</span>
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- SENSOR OVERVIEW -->
+        <section class="section-block reveal">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-kicker">LIVE SENSOR DATA</div>
+                    <h2>Bin health overview</h2>
+                    <p>A real-time snapshot of your smart dustbin.</p>
+                </div>
+
+                <span class="refresh-note">
+                    <span class="pulse-dot"></span>
+                    Updates every 2 seconds
+                </span>
+
+            </div>
+
+
+            <div class="summary-grid">
+
+                <!-- FILL LEVEL -->
+                <article class="metric-card fill-card">
+
+                    <div class="card-topline">
+                        <span>Garbage fill level</span>
+                        <span class="metric-icon green-icon">▤</span>
+                    </div>
+
+                    <div class="metric-main">
+                        <strong id="fillValue">--</strong>
+                        <span>%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="fillBar"></div>
+                    </div>
+
+                    <div class="metric-foot">
+                        <span id="fillStatus">Waiting for sensor data</span>
+                        <span class="metric-foot-label">CAPACITY</span>
+                    </div>
+
+                </article>
+
+
+                <!-- GAS LEVEL -->
+                <article class="metric-card">
+
+                    <div class="card-topline">
+                        <span>Odor / Gas level</span>
+                        <span class="metric-icon violet-icon">♨</span>
+                    </div>
+
+                    <div class="metric-main">
+                        <strong id="gasValue">--</strong>
+                    </div>
+
+                    <div class="metric-foot">
+                        <span id="odorStatus" class="status neutral">Unknown</span>
+                        <span class="metric-foot-label">MQ-135</span>
+                    </div>
+
+                    <p class="metric-description">
+                        Air quality sensor reading
+                    </p>
+
+                </article>
+
+
+                <!-- LID STATUS -->
+                <article class="metric-card">
+
+                    <div class="card-topline">
+                        <span>Lid status</span>
+                        <span class="metric-icon amber-icon">⌑</span>
+                    </div>
+
+                    <div class="metric-main text-metric">
+                        <strong id="lidStatus">--</strong>
+                    </div>
+
+                    <div class="metric-foot">
+                        <span id="lidBadge" class="status neutral">Unknown</span>
+                        <span class="metric-foot-label">SERVO LID</span>
+                    </div>
+
+                    <p class="metric-description">
+                        Automatic lid mechanism
+                    </p>
+
+                </article>
+
+
+                <!-- PERSON DISTANCE -->
+                <article class="metric-card">
+
+                    <div class="card-topline">
+                        <span>Person distance</span>
+                        <span class="metric-icon blue-icon">⌖</span>
+                    </div>
+
+                    <div class="metric-main">
+                        <strong id="personDistance">--</strong>
+                        <span>cm</span>
+                    </div>
+
+                    <div class="metric-foot">
+                        <span class="metric-foot-label">ULTRASONIC SENSOR</span>
+                    </div>
+
+                    <p class="metric-description">
+                        Distance from the bin
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOCATION AND TELEMETRY -->
+        <section class="content-grid section-block reveal">
+
+
+            <!-- LOCATION -->
+            <article class="surface-card location-card" id="location">
+
+                <div class="section-heading compact">
+
+                    <div>
+                        <div class="section-kicker">GEO TRACKING</div>
+                        <h2>Bin location</h2>
+                        <p>Live position from the NEO-6M GPS module.</p>
+                    </div>
+
+                    <span id="gpsBadge" class="status neutral">
+                        Searching
+                    </span>
+
+                </div>
+
+
+                <div class="location-visual">
+
+                    <div class="map-grid"></div>
+
+                    <div class="map-pin">
+                        <span>⌖</span>
+                    </div>
+
+                    <div class="map-ring"></div>
+
+                    <div class="map-label">
+                        LIVE BIN POSITION
+                    </div>
+
+                </div>
+
+
+                <div class="location-details">
+
+                    <div>
+                        <small>LATITUDE</small>
+                        <strong id="latitude">--</strong>
+                    </div>
+
+                    <div>
+                        <small>LONGITUDE</small>
+                        <strong id="longitude">--</strong>
+                    </div>
+
+                    <div>
+                        <small>SATELLITES</small>
+                        <strong id="satellites">--</strong>
+                    </div>
+
+                </div>
+
+
+                <a
+                    id="mapLink"
+                    class="primary-link disabled"
+                    href="#"
+                    target="_blank"
+                    rel="noreferrer"
+                >
+                    Open in Google Maps
+                    <span>↗</span>
+                </a>
+
+            </article>
+
+
+            <!-- TELEMETRY -->
+            <article class="surface-card sensor-card">
+
+                <div class="section-heading compact">
+
+                    <div>
+                        <div class="section-kicker">DEVICE TELEMETRY</div>
+                        <h2>Sensor details</h2>
+                        <p>Additional live measurements.</p>
+                    </div>
+
+                    <span class="metric-icon blue-icon">⌁</span>
+
+                </div>
+
+
+                <div class="detail-list">
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="detail-bullet"></i>
+                            Garbage distance
+                        </span>
+
+                        <strong>
+                            <span id="garbageDistance">--</span>
+                            <small>cm</small>
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="detail-bullet"></i>
+                            Altitude
+                        </span>
+
+                        <strong>
+                            <span id="altitude">--</span>
+                            <small>m</small>
+                        </strong>
+                    </div>
+
+
+                    <div class="detail-row">
+                        <span>
+                            <i class="detail-bullet"></i>
+                            Last update
+                        </span>
+
+                        <strong id="updatedAt">No data</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="telemetry-note">
+
+                    <span>✳</span>
+
+                    <div>
+                        <strong>Device telemetry is active</strong>
+                        <small>
+                            Measurements are synced from your connected hardware.
+                        </small>
+                    </div>
+
+                </div>
+
+            </article>
+
+        </section>
+
+
+        <!-- PICKUP REQUEST -->
+        <section class="surface-card form-card section-block reveal" id="pickup">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-kicker">COLLECTION MANAGEMENT</div>
+                    <h2>Request waste collection</h2>
+                    <p>Send a pickup request to your waste collection team.</p>
+                </div>
+
+                <span class="metric-icon green-icon form-icon">＋</span>
+
+            </div>
+
+
+            <form id="pickupForm">
+
+                <div class="form-grid">
+
+                    <label>
+                        Your name
+
+                        <input
+                            name="name"
+                            required
+                            autocomplete="name"
+                            placeholder="e.g. Rishu Kumar"
+                        />
+                    </label>
+
+
+                    <label>
+                        Phone number
+
+                        <input
+                            name="phone"
+                            required
+                            inputmode="tel"
+                            autocomplete="tel"
+                            placeholder="Enter phone number"
+                        />
+                    </label>
+
+
+                    <label class="wide">
+                        Pickup address
+
+                        <input
+                            name="address"
+                            required
+                            autocomplete="street-address"
+                            placeholder="House / street / area / city"
+                        />
+                    </label>
+
+
+                    <label class="wide">
+                        Additional note
+                        <span class="optional">(optional)</span>
+
+                        <textarea
+                            name="note"
+                            rows="3"
+                            placeholder="Add access instructions or collection details..."
+                        ></textarea>
+                    </label>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button class="submit-button" type="submit">
+                        Submit pickup request
+                        <span>↗</span>
+                    </button>
+
+                    <span
+                        id="formMessage"
+                        class="form-message"
+                        role="status"
+                    ></span>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- SENSOR HISTORY -->
+        <section class="surface-card section-block history-card reveal" id="history">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="section-kicker">DATABASE ACTIVITY</div>
+                    <h2>Recent sensor readings</h2>
+                    <p>The latest records stored in MongoDB Atlas.</p>
+                </div>
+
+
+                <button
+                    class="secondary-button"
+                    id="refreshBtn"
+                    type="button"
+                >
+                    <span>↻</span>
+                    Refresh data
+                </button>
+
+            </div>
+
+
+            <div class="table-wrap">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>FILL LEVEL</th>
+                            <th>GAS VALUE</th>
+                            <th>ODOR</th>
+                            <th>LID</th>
+                        </tr>
+                    </thead>
+
+
+                    <tbody id="historyBody">
+
+                        <tr>
+                            <td colspan="5" class="empty-cell">
+                                No readings yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <span class="footer-brand">
+                ecogrid<span>.</span>
+            </span>
+
+            <span>Smart waste management</span>
+
+            <i>·</i>
+
+            <span>ESP32 + Node.js + MongoDB</span>
+
+            <span class="footer-right">
+                DESIGNED FOR A CLEANER FUTURE ✳
+            </span>
+
+        </footer>
+
+    </main>
+
+
+    <!-- ================= CHATBOT ================= -->
+
+    <div class="chatbot-widget">
+
+
+        <!-- CHAT TOGGLE BUTTON -->
+        <button
+            id="chatToggle"
+            class="chat-toggle"
+            aria-label="Open EcoGrid AI"
+            aria-expanded="false"
+            aria-controls="chatWindow"
+            type="button"
+        >
+            
+        <img src="2.png" alt="✦EcoGrid AI Assistant">
+        </button>
+
+
+        <!-- CHAT WINDOW -->
+        <div
+            class="chat-window"
+            id="chatWindow"
+            aria-hidden="true"
+            role="dialog"
+            aria-label="EcoGrid AI assistant"
+        >
+
+
+            <!-- CHAT HEADER -->
+            <div class="chat-header">
+
+                <div>
+                    <h3>EcoGrid AI</h3>
+                    <small>Your smart waste assistant</small>
+                </div>
+
+                <button
+                    id="chatClose"
+                    type="button"
+                    aria-label="Close chatbot"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div
+                class="chat-messages"
+                id="chatMessages"
+                aria-live="polite"
+                aria-relevant="additions text"
+            >
+
+                <div class="bot-message">
+                    Hello! I'm EcoGrid AI. How can I help you today?
+                </div>
+
+            </div>
+
+
+            <!-- CHAT INPUT -->
+            <form id="chatForm" class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask EcoGrid AI..."
+                    autocomplete="off"
+                    aria-label="Type your message"
+                    required
+                />
+
+                <button
+                    type="submit"
+                    aria-label="Send message"
+                >
+                    ➤
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <!-- Dashboard logic -->
+    <script src="app.js" defer></script>
+
+    <!-- Markdown parser -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- HTML sanitizer -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- Chatbot logic -->
+    <script src="chatbot.js"></script>
+
+
+</body>
+</html>

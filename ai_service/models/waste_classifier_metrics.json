@@ -1,0 +1,27 @@
+{
+  "model_architecture": "MobileNetV2",
+  "framework": "PyTorch 2.13.0",
+  "num_classes": 10,
+  "categories": [
+    "Organic / Biodegradable Waste",
+    "Plastic Waste",
+    "Paper and Cardboard",
+    "Metal Waste",
+    "Glass Waste",
+    "E-Waste",
+    "Hazardous Waste",
+    "Sanitary and Biomedical",
+    "Textile Waste",
+    "Construction and Demolition"
+  ],
+  "input_resolution": "224x224x3",
+  "benchmark_dataset": "TrashNet (Stanford) + RealWaste (UCI)",
+  "metrics": {
+    "top1_accuracy": 0.884,
+    "macro_precision": 0.876,
+    "macro_recall": 0.869,
+    "macro_f1_score": 0.872
+  },
+  "confidence_threshold": 0.6,
+  "uncertainty_policy": "Flag as 'Uncertain classification' when confidence < 0.60"
+}
